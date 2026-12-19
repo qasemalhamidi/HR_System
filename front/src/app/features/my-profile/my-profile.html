@@ -1,0 +1,56 @@
+<h2 class="mb-3">{{ 'SIDEBAR.MY_PROFILE' | translate }}</h2>
+
+<div class="row g-3">
+  <div class="col-lg-7">
+    @if (me(); as e) {
+      <div class="card"><div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          <div class="avatar"><i class="bi bi-person-fill"></i></div>
+          <div>
+            <h5 class="mb-0">{{ e | personName: lang() }}</h5>
+            <div class="text-muted">{{ e.jobTitle | lookupName: lang() }} · {{ e.department | lookupName: lang() }}</div>
+          </div>
+        </div>
+        <dl class="row mb-0">
+          <dt class="col-sm-4">{{ 'EMPLOYEES.NUMBER' | translate }}</dt><dd class="col-sm-8">{{ e.empNumber }}</dd>
+          <dt class="col-sm-4">{{ 'EMPLOYEES.EMAIL' | translate }}</dt><dd class="col-sm-8" dir="ltr">{{ e.email }}</dd>
+          <dt class="col-sm-4">{{ 'EMPLOYEES.PHONE' | translate }}</dt><dd class="col-sm-8" dir="ltr">{{ e.phone }}</dd>
+          <dt class="col-sm-4">{{ 'EMPLOYEES.HIRE_DATE' | translate }}</dt><dd class="col-sm-8">{{ e.hireDate }}</dd>
+          <dt class="col-sm-4">{{ 'EMPLOYEES.SALARY' | translate }}</dt><dd class="col-sm-8">{{ e.salary | number: '1.2-2' }} {{ 'COMMON.CURRENCY' | translate }}</dd>
+          <dt class="col-sm-4">{{ 'EMPLOYEES.ROLE' | translate }}</dt><dd class="col-sm-8">{{ ('ROLE.' + e.role) | translate }}</dd>
+        </dl>
+      </div></div>
+    } @else {
+      <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+    }
+  </div>
+
+  <div class="col-lg-5">
+    <form class="card" [formGroup]="form" (ngSubmit)="changePassword()" novalidate>
+      <div class="card-body">
+        <h6 class="mb-3"><i class="bi bi-key"></i> {{ 'PROFILE.CHANGE_PASSWORD' | translate }}</h6>
+        <div class="mb-3">
+          <label class="form-label">{{ 'PROFILE.CURRENT_PASSWORD' | translate }}</label>
+          <input type="password" class="form-control" formControlName="currentPassword" autocomplete="current-password" dir="ltr"
+                 [class.is-invalid]="form.controls.currentPassword.touched && form.controls.currentPassword.invalid" />
+        </div>
+        <div class="mb-3">
+          <label class="form-label">{{ 'EMPLOYEES.NEW_PASSWORD' | translate }}</label>
+          <input type="password" class="form-control" formControlName="newPassword" autocomplete="new-password" dir="ltr"
+                 [class.is-invalid]="form.controls.newPassword.touched && form.controls.newPassword.invalid" />
+          <div class="form-text">{{ 'EMPLOYEES.PASSWORD_HINT' | translate }}</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">{{ 'PROFILE.CONFIRM_PASSWORD' | translate }}</label>
+          <input type="password" class="form-control" formControlName="confirm" autocomplete="new-password" dir="ltr"
+                 [class.is-invalid]="form.controls.confirm.touched && (form.controls.confirm.invalid || form.hasError('mismatch'))" />
+          @if (form.hasError('mismatch') && form.controls.confirm.touched) { <div class="invalid-feedback d-block">{{ 'PROFILE.MISMATCH' | translate }}</div> }
+        </div>
+        <button class="btn btn-primary" type="submit" [disabled]="saving()">
+          @if (saving()) { <span class="spinner-border spinner-border-sm"></span> }
+          {{ 'COMMON.SAVE' | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

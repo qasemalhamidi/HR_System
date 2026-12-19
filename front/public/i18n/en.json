@@ -1,0 +1,211 @@
+{
+  "APP": {
+    "NAME": "HR Management System"
+  },
+  "SIDEBAR": {
+    "TITLE": "Human Resources",
+    "DASHBOARD": "Dashboard",
+    "EMPLOYEES": "Employees",
+    "DEPARTMENTS": "Departments",
+    "ATTENDANCE": "Attendance",
+    "LEAVES": "Leaves",
+    "PAYROLL": "Payroll",
+    "MY_PROFILE": "My Profile",
+    "MY_PAYSLIP": "My Payslip"
+  },
+  "ROLE": {
+    "HR": "HR",
+    "Employee": "Employee"
+  },
+  "AUTH": {
+    "LOGIN": "Sign in",
+    "LOGOUT": "Sign out",
+    "SUBTITLE": "Sign in to continue",
+    "EMAIL": "Email",
+    "PASSWORD": "Password",
+    "INVALID": "Invalid email or password"
+  },
+  "FORM": {
+    "EMAIL_INVALID": "Enter a valid email address",
+    "CHOOSE": "Choose..."
+  },
+  "ERRORS": {
+    "SESSION_EXPIRED": "Your session expired, please sign in again",
+    "NETWORK": "Cannot reach the server",
+    "GENERIC": "Something went wrong"
+  },
+  "COMMON": {
+    "ACTIONS": "Actions",
+    "NO_DATA": "No data found",
+    "LOADING": "Loading...",
+    "ACTIVE": "Active",
+    "INACTIVE": "Inactive",
+    "DELETE": "Delete",
+    "EDIT": "Edit",
+    "SAVE": "Save",
+    "CANCEL": "Cancel",
+    "CONFIRM": "Confirm",
+    "CURRENCY": "JOD"
+  },
+  "TABLE": {
+    "PREVIOUS": "Previous",
+    "NEXT": "Next",
+    "SHOWING": "Showing {{from}} to {{to}} of {{total}}"
+  },
+  "MONTHS": {
+    "1": "January",
+    "2": "February",
+    "3": "March",
+    "4": "April",
+    "5": "May",
+    "6": "June",
+    "7": "July",
+    "8": "August",
+    "9": "September",
+    "10": "October",
+    "11": "November",
+    "12": "December"
+  },
+  "DASHBOARD": {
+    "TITLE": "Dashboard",
+    "WELCOME": "Welcome to the Human Resources Management System",
+    "ACTIVE_EMPLOYEES": "Active employees",
+    "INACTIVE_COUNT": "{{count}} inactive",
+    "PENDING_LEAVES": "Leaves awaiting review",
+    "REVIEW": "Review",
+    "LAST_PAYROLL": "Last payroll (net)",
+    "GENERATE": "Generate payroll",
+    "TODAY_ATTENDANCE": "Today's attendance",
+    "BY_DEPARTMENT": "Employees by department",
+    "PENDING_REQUESTS": "Pending leave requests",
+    "LEAVE_BALANCE": "Annual leave balance",
+    "MY_PENDING": "My pending requests",
+    "OPEN": "Open",
+    "LAST_NET": "Last net salary"
+  },
+  "EMPLOYEES": {
+    "NUMBER": "No.",
+    "NAME": "Name",
+    "EMAIL": "Email",
+    "STATUS": "Status",
+    "DEPARTMENT": "Department",
+    "ADD": "Add employee",
+    "EDIT": "Edit employee",
+    "SEARCH": "Search by name, number or email...",
+    "ALL_DEPARTMENTS": "All departments",
+    "ALL_STATUSES": "All statuses",
+    "F_NAME_AR": "First name (Arabic)",
+    "L_NAME_AR": "Last name (Arabic)",
+    "F_NAME_EN": "First name (English)",
+    "L_NAME_EN": "Last name (English)",
+    "PHONE": "Phone",
+    "JOB_TITLE": "Job title",
+    "HIRE_DATE": "Hire date",
+    "SALARY": "Base salary",
+    "ROLE": "Role",
+    "PASSWORD": "Password",
+    "NEW_PASSWORD": "New password",
+    "PASSWORD_HINT": "At least 8 characters",
+    "PASSWORD_KEEP": "Leave empty to keep the current password",
+    "CREATED": "Employee added",
+    "UPDATED": "Employee updated",
+    "DELETED": "Employee deleted",
+    "CONFIRM_DELETE": "Delete employee “{{name}}”? Their attendance, leaves and payslips will be deleted too."
+  },
+  "DEPARTMENTS": {
+    "ID": "#",
+    "NAME_AR": "Name (Arabic)",
+    "NAME_EN": "Name (English)",
+    "EMPLOYEES_COUNT": "Employees",
+    "ADD": "Add department",
+    "EDIT": "Edit department",
+    "CREATED": "Department added",
+    "UPDATED": "Department updated",
+    "DELETED": "Department deleted",
+    "CONFIRM_DELETE": "Delete department “{{name}}”?"
+  },
+  "ATTENDANCE": {
+    "TODAY": "Today",
+    "CHECK_IN": "Check in",
+    "CHECK_OUT": "Check out",
+    "CHECKED_IN": "Checked in",
+    "CHECKED_OUT": "Checked out",
+    "NOT_CHECKED_IN": "You have not checked in yet",
+    "HISTORY": "Attendance history",
+    "DATE": "Date",
+    "HOURS": "Hours",
+    "TEAM": "Team attendance",
+    "MINE": "My attendance",
+    "STATUS": {
+      "Present": "Present",
+      "Late": "Late",
+      "Absent": "Absent",
+      "OnLeave": "On leave",
+      "Weekend": "Weekend",
+      "Upcoming": "Upcoming"
+    }
+  },
+  "LEAVES": {
+    "TYPE": {
+      "Annual": "Annual",
+      "Sick": "Sick",
+      "Unpaid": "Unpaid",
+      "Other": "Other"
+    },
+    "TYPE_LABEL": "Leave type",
+    "STATUS": {
+      "Pending": "Pending",
+      "Approved": "Approved",
+      "Rejected": "Rejected"
+    },
+    "PERIOD": "Period",
+    "DAYS": "days",
+    "BALANCE_OF": "Used {{used}} of {{total}}",
+    "ENTITLEMENT": "Yearly entitlement",
+    "USED": "Used",
+    "PENDING_DAYS": "Pending",
+    "REMAINING": "Remaining",
+    "MY_REQUESTS": "My requests",
+    "NEW_REQUEST": "Request leave",
+    "FROM": "From",
+    "TO": "To",
+    "REASON": "Reason (optional)",
+    "WORKDAYS_NOTE": "Only working days (Sun–Thu) are counted.",
+    "SUBMIT": "Submit request",
+    "REQUESTED": "Leave request submitted",
+    "CONFIRM_CANCEL": "Cancel this leave request?",
+    "CANCEL_REQUEST": "Cancel request",
+    "CANCELLED": "Request cancelled",
+    "ALL_REQUESTS": "Employee requests",
+    "MINE": "My leaves",
+    "ALL": "All",
+    "APPROVE": "Approve",
+    "REJECT": "Reject",
+    "NOTE": "Note (optional)",
+    "APPROVED_MSG": "Request approved",
+    "REJECTED_MSG": "Request rejected"
+  },
+  "PAYROLL": {
+    "BASE": "Base salary",
+    "ALLOWANCES": "Allowances",
+    "SOCIAL_SECURITY": "Social security (7.5%)",
+    "LEAVE_DEDUCTION": "Unpaid leave deduction",
+    "OTHER_DEDUCTIONS": "Other deductions",
+    "NET": "Net",
+    "TOTAL_NET": "Total net",
+    "GENERATE": "Generate payroll",
+    "CONFIRM_GENERATE": "Generate payslips for {{month}}/{{year}} for all active employees? Existing payslips are not changed.",
+    "GENERATED": "Created {{created}} payslips ({{skipped}} already existed)",
+    "UPDATED": "Payslip updated",
+    "ADJUST": "Adjust payslip",
+    "PAYSLIP_FOR": "Payslip for",
+    "NO_PAYSLIPS": "No payslips yet"
+  },
+  "PROFILE": {
+    "CHANGE_PASSWORD": "Change password",
+    "CURRENT_PASSWORD": "Current password",
+    "CONFIRM_PASSWORD": "Confirm password",
+    "MISMATCH": "Passwords do not match",
+    "PASSWORD_CHANGED": "Password changed"
+  }
+}

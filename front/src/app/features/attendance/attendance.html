@@ -1,0 +1,35 @@
+<h2 class="mb-3">{{ 'SIDEBAR.ATTENDANCE' | translate }}</h2>
+
+@if (isHr()) {
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><button class="nav-link" [class.active]="tab() === 'team'" (click)="tab.set('team')">{{ 'ATTENDANCE.TEAM' | translate }}</button></li>
+    <li class="nav-item"><button class="nav-link" [class.active]="tab() === 'mine'" (click)="tab.set('mine')">{{ 'ATTENDANCE.MINE' | translate }}</button></li>
+  </ul>
+
+  @if (tab() === 'team') {
+    <div class="row g-2 mb-3">
+      <div class="col-md-3"><input type="date" class="form-control" [ngModel]="date()" (ngModelChange)="onDate($event)" /></div>
+      <div class="col-md-4">
+        <select class="form-select" (change)="onDept($any($event.target).value)">
+          <option value="">{{ 'EMPLOYEES.ALL_DEPARTMENTS' | translate }}</option>
+          @for (d of departments(); track d.id) { <option [value]="d.id">{{ d | lookupName: lang() }}</option> }
+        </select>
+      </div>
+      <div class="col-md-5">
+        <input type="search" class="form-control" [placeholder]="'EMPLOYEES.SEARCH' | translate" (input)="onSearch($any($event.target).value)" />
+      </div>
+    </div>
+
+    <app-data-table [columns]="columns()" [data]="rows()" [loading]="loading()" [total]="total()" [page]="page()" [pageSize]="pageSize" (pageChange)="onPage($event)" />
+
+  } @else {
+    <app-my-attendance />
+  }
+} @else {
+  <app-my-attendance />
+}
+
+<!-- Cell templates live at the top level so viewChild() always resolves them -->
+<ng-template #nameTpl let-row>{{ row | personName: lang() }}<div class="small text-muted">{{ row.department | lookupName: lang() }}</div></ng-template>
+<ng-template #timeTpl let-row>{{ row.checkIn ? (row.checkIn | date: 'HH:mm') : '—' }} → {{ row.checkOut ? (row.checkOut | date: 'HH:mm') : '—' }}</ng-template>
+<ng-template #statusTpl let-row><span class="badge" [class]="badge(row.status)">{{ ('ATTENDANCE.STATUS.' + row.status) | translate }}</span></ng-template>

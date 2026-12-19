@@ -1,0 +1,143 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between mb-3">
+  <div>
+    <h2 class="mb-1">{{ 'DASHBOARD.TITLE' | translate }}</h2>
+    <p class="text-muted mb-0">{{ 'DASHBOARD.WELCOME' | translate }}</p>
+  </div>
+  <button class="btn btn-outline-secondary btn-sm" (click)="load()"><i class="bi bi-arrow-clockwise"></i></button>
+</div>
+
+@if (loading() && !data()) {
+  <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+}
+
+@if (hr(); as d) {
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3">
+      <div class="card stat"><div class="card-body">
+        <i class="bi bi-people stat-icon text-primary"></i>
+        <div class="stat-value">{{ d.employees.active }}</div>
+        <div class="stat-label">{{ 'DASHBOARD.ACTIVE_EMPLOYEES' | translate }}</div>
+        <small class="text-muted">{{ 'DASHBOARD.INACTIVE_COUNT' | translate: { count: d.employees.inactive } }}</small>
+      </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card stat"><div class="card-body">
+        <i class="bi bi-building stat-icon text-info"></i>
+        <div class="stat-value">{{ d.departments }}</div>
+        <div class="stat-label">{{ 'SIDEBAR.DEPARTMENTS' | translate }}</div>
+      </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card stat"><div class="card-body">
+        <i class="bi bi-calendar-event stat-icon text-warning"></i>
+        <div class="stat-value">{{ d.pendingLeaves }}</div>
+        <div class="stat-label">{{ 'DASHBOARD.PENDING_LEAVES' | translate }}</div>
+        <a routerLink="/leaves" class="small">{{ 'DASHBOARD.REVIEW' | translate }}</a>
+      </div></div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card stat"><div class="card-body">
+        <i class="bi bi-cash-stack stat-icon text-success"></i>
+        @if (d.payroll; as p) {
+          <div class="stat-value">{{ p.totalNet | number: '1.0-0' }}</div>
+          <div class="stat-label">{{ 'DASHBOARD.LAST_PAYROLL' | translate }}</div>
+          <small class="text-muted">{{ p.month }}/{{ p.year }} · {{ 'COMMON.CURRENCY' | translate }}</small>
+        } @else {
+          <div class="stat-value">—</div>
+          <div class="stat-label">{{ 'DASHBOARD.LAST_PAYROLL' | translate }}</div>
+          <a routerLink="/payroll" class="small">{{ 'DASHBOARD.GENERATE' | translate }}</a>
+        }
+      </div></div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-body">
+        <h6 class="mb-3"><i class="bi bi-calendar-check"></i> {{ 'DASHBOARD.TODAY_ATTENDANCE' | translate }} <small class="text-muted">({{ d.date }})</small></h6>
+        @if (!d.isWorkDay) {
+          <div class="text-muted">{{ 'ATTENDANCE.STATUS.Weekend' | translate }}</div>
+        } @else {
+          <div class="row text-center g-2">
+            <div class="col-3"><div class="mini text-success">{{ d.today.present }}</div><small>{{ 'ATTENDANCE.STATUS.Present' | translate }}</small></div>
+            <div class="col-3"><div class="mini text-warning">{{ d.today.late }}</div><small>{{ 'ATTENDANCE.STATUS.Late' | translate }}</small></div>
+            <div class="col-3"><div class="mini text-info">{{ d.today.onLeave }}</div><small>{{ 'ATTENDANCE.STATUS.OnLeave' | translate }}</small></div>
+            <div class="col-3"><div class="mini text-danger">{{ d.today.absent }}</div><small>{{ 'ATTENDANCE.STATUS.Absent' | translate }}</small></div>
+          </div>
+        }
+      </div></div>
+    </div>
+
+    <div class="col-lg-6">
+      <div class="card h-100"><div class="card-body">
+        <h6 class="mb-3"><i class="bi bi-diagram-3"></i> {{ 'DASHBOARD.BY_DEPARTMENT' | translate }}</h6>
+        @for (x of d.byDepartment; track x.id) {
+          <div class="mb-2">
+            <div class="d-flex justify-content-between small"><span>{{ x | lookupName: lang() }}</span><strong>{{ x.count }}</strong></div>
+            <div class="progress" style="height: 8px"><div class="progress-bar" [style.width.%]="(x.count / maxDept()) * 100"></div></div>
+          </div>
+        }
+      </div></div>
+    </div>
+
+    <div class="col-12">
+      <div class="card"><div class="card-body">
+        <h6 class="mb-3"><i class="bi bi-hourglass-split"></i> {{ 'DASHBOARD.PENDING_REQUESTS' | translate }}</h6>
+        @if (d.pendingRequests.length === 0) {
+          <div class="text-muted">{{ 'COMMON.NO_DATA' | translate }}</div>
+        } @else {
+          <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+              <tbody>
+                @for (r of d.pendingRequests; track r.id) {
+                  <tr>
+                    <td>{{ r.employee | personName: lang() }}</td>
+                    <td>{{ ('LEAVES.TYPE.' + r.type) | translate }}</td>
+                    <td><span class="ltr">{{ r.startDate }} → {{ r.endDate }}</span></td>
+                    <td>{{ r.days }} {{ 'LEAVES.DAYS' | translate }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      </div></div>
+    </div>
+  </div>
+}
+
+@if (emp(); as d) {
+  <app-today-card class="d-block mb-3" (changed)="load()" />
+
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card stat"><div class="card-body">
+        <i class="bi bi-calendar-heart stat-icon text-primary"></i>
+        <div class="stat-value">{{ d.leaveBalance.remaining }}</div>
+        <div class="stat-label">{{ 'DASHBOARD.LEAVE_BALANCE' | translate }}</div>
+        <small class="text-muted">{{ 'LEAVES.BALANCE_OF' | translate: { used: d.leaveBalance.used, total: d.leaveBalance.entitlement } }}</small>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card stat"><div class="card-body">
+        <i class="bi bi-hourglass-split stat-icon text-warning"></i>
+        <div class="stat-value">{{ d.pendingLeaves }}</div>
+        <div class="stat-label">{{ 'DASHBOARD.MY_PENDING' | translate }}</div>
+        <a routerLink="/leaves" class="small">{{ 'DASHBOARD.OPEN' | translate }}</a>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card stat"><div class="card-body">
+        <i class="bi bi-receipt stat-icon text-success"></i>
+        @if (d.latestPayslip; as p) {
+          <div class="stat-value">{{ p.netSalary | number: '1.2-2' }}</div>
+          <div class="stat-label">{{ 'DASHBOARD.LAST_NET' | translate }}</div>
+          <small class="text-muted">{{ p.month }}/{{ p.year }} · {{ 'COMMON.CURRENCY' | translate }}</small>
+        } @else {
+          <div class="stat-value">—</div>
+          <div class="stat-label">{{ 'DASHBOARD.LAST_NET' | translate }}</div>
+        }
+      </div></div>
+    </div>
+  </div>
+}

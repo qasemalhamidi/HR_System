@@ -1,0 +1,36 @@
+<app-today-card class="d-block mb-3" (changed)="load()" />
+
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+  <h5 class="mb-0">{{ 'ATTENDANCE.HISTORY' | translate }}</h5>
+  <input type="month" class="form-control w-auto" [ngModel]="month()" (ngModelChange)="onMonth($event)" />
+</div>
+
+@if (data(); as d) {
+  <div class="mb-2">
+    <span class="badge text-bg-success me-1">{{ 'ATTENDANCE.STATUS.Present' | translate }}: {{ d.summary.present }}</span>
+    <span class="badge text-bg-warning">{{ 'ATTENDANCE.STATUS.Late' | translate }}: {{ d.summary.late }}</span>
+  </div>
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead><tr>
+          <th>{{ 'ATTENDANCE.DATE' | translate }}</th><th>{{ 'ATTENDANCE.CHECK_IN' | translate }}</th>
+          <th>{{ 'ATTENDANCE.CHECK_OUT' | translate }}</th><th>{{ 'ATTENDANCE.HOURS' | translate }}</th><th>{{ 'EMPLOYEES.STATUS' | translate }}</th>
+        </tr></thead>
+        <tbody>
+          @for (r of d.items; track r.id) {
+            <tr>
+              <td>{{ r.date }}</td>
+              <td>{{ r.checkIn | date: 'HH:mm' }}</td>
+              <td>{{ r.checkOut ? (r.checkOut | date: 'HH:mm') : '—' }}</td>
+              <td>{{ hours(r.checkIn, r.checkOut) }}</td>
+              <td><span class="badge" [class.text-bg-success]="r.status === 'Present'" [class.text-bg-warning]="r.status === 'Late'">{{ ('ATTENDANCE.STATUS.' + r.status) | translate }}</span></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="text-center text-muted py-4">{{ 'COMMON.NO_DATA' | translate }}</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+}

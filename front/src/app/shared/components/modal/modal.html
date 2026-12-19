@@ -1,0 +1,14 @@
+<div class="modal-backdrop fade show"></div>
+<div class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" (mousedown)="$event.target === $event.currentTarget && closed.emit()">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable"
+       [class.modal-lg]="size() === 'lg'" [class.modal-sm]="size() === 'sm'">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ titleKey() | translate }}</h5>
+        <button type="button" class="btn-close" (click)="closed.emit()" aria-label="Close"></button>
+      </div>
+      <div class="modal-body"><ng-content /></div>
+      <div class="modal-footer"><ng-content select="[footer]" /></div>
+    </div>
+  </div>
+</div>

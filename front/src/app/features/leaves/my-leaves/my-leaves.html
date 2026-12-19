@@ -1,0 +1,74 @@
+@if (balance(); as b) {
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">{{ 'LEAVES.ENTITLEMENT' | translate }}</div><div class="fs-3 fw-bold">{{ b.entitlement }}</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">{{ 'LEAVES.USED' | translate }}</div><div class="fs-3 fw-bold">{{ b.used }}</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">{{ 'LEAVES.PENDING_DAYS' | translate }}</div><div class="fs-3 fw-bold text-warning">{{ b.pending }}</div></div></div></div>
+    <div class="col-6 col-md-3"><div class="card"><div class="card-body"><div class="text-muted small">{{ 'LEAVES.REMAINING' | translate }}</div><div class="fs-3 fw-bold text-success">{{ b.remaining }}</div></div></div></div>
+  </div>
+}
+
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h5 class="mb-0">{{ 'LEAVES.MY_REQUESTS' | translate }}</h5>
+  <button class="btn btn-primary" (click)="openForm()"><i class="bi bi-plus-lg"></i> {{ 'LEAVES.NEW_REQUEST' | translate }}</button>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr>
+        <th>{{ 'LEAVES.TYPE_LABEL' | translate }}</th><th>{{ 'LEAVES.PERIOD' | translate }}</th><th>{{ 'LEAVES.DAYS' | translate }}</th>
+        <th>{{ 'EMPLOYEES.STATUS' | translate }}</th><th class="actions-col"></th>
+      </tr></thead>
+      <tbody>
+        @for (l of leaves(); track l.id) {
+          <tr>
+            <td>{{ ('LEAVES.TYPE.' + l.type) | translate }}@if (l.reason) { <div class="small text-muted">{{ l.reason }}</div> }</td>
+            <td><span class="ltr">{{ l.startDate }} → {{ l.endDate }}</span></td>
+            <td>{{ l.days }}</td>
+            <td><span class="badge" [class]="badge(l.status)">{{ ('LEAVES.STATUS.' + l.status) | translate }}</span>
+              @if (l.reviewNote) { <div class="small text-muted">{{ l.reviewNote }}</div> }</td>
+            <td>@if (l.status === 'Pending') { <button class="btn btn-sm btn-outline-danger" (click)="cancel(l)"><i class="bi bi-x-lg"></i></button> }</td>
+          </tr>
+        } @empty {
+          <tr><td colspan="5" class="text-center text-muted py-4">{{ loading() ? ('COMMON.LOADING' | translate) : ('COMMON.NO_DATA' | translate) }}</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  @if (totalPages() > 1) {
+    <div class="d-flex justify-content-center gap-2 p-2">
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="page() === 1" (click)="goTo(page() - 1)"><i class="bi bi-chevron-left flip"></i></button>
+      <span class="align-self-center small">{{ page() }} / {{ totalPages() }}</span>
+      <button class="btn btn-sm btn-outline-secondary" [disabled]="page() === totalPages()" (click)="goTo(page() + 1)"><i class="bi bi-chevron-right flip"></i></button>
+    </div>
+  }
+</div>
+
+@if (showForm()) {
+  <app-modal titleKey="LEAVES.NEW_REQUEST" (closed)="showForm.set(false)">
+    <form [formGroup]="form" (ngSubmit)="submit()" id="leaveForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label">{{ 'LEAVES.TYPE_LABEL' | translate }}</label>
+        <select class="form-select" formControlName="type">
+          @for (t of types; track t) { <option [value]="t">{{ ('LEAVES.TYPE.' + t) | translate }}</option> }
+        </select>
+      </div>
+      <div class="row g-3 mb-3">
+        <div class="col-6"><label class="form-label">{{ 'LEAVES.FROM' | translate }}</label><input type="date" class="form-control" formControlName="startDate" /></div>
+        <div class="col-6"><label class="form-label">{{ 'LEAVES.TO' | translate }}</label><input type="date" class="form-control" formControlName="endDate" /></div>
+      </div>
+      <div>
+        <label class="form-label">{{ 'LEAVES.REASON' | translate }}</label>
+        <textarea class="form-control" rows="2" maxlength="500" formControlName="reason"></textarea>
+        <div class="form-text">{{ 'LEAVES.WORKDAYS_NOTE' | translate }}</div>
+      </div>
+    </form>
+    <ng-container footer>
+      <button type="button" class="btn btn-light" (click)="showForm.set(false)">{{ 'COMMON.CANCEL' | translate }}</button>
+      <button type="submit" form="leaveForm" class="btn btn-primary" [disabled]="saving()">
+        @if (saving()) { <span class="spinner-border spinner-border-sm"></span> }
+        {{ 'LEAVES.SUBMIT' | translate }}
+      </button>
+    </ng-container>
+  </app-modal>
+}

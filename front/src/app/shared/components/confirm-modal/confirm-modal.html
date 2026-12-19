@@ -1,0 +1,11 @@
+@if (state(); as s) {
+  <app-modal [titleKey]="s.titleKey ?? 'COMMON.CONFIRM'" size="sm" (closed)="confirm.answer(false)">
+    <p class="mb-0">{{ s.messageKey | translate: s.params }}</p>
+    <ng-container footer>
+      <button type="button" class="btn btn-light" (click)="confirm.answer(false)">{{ 'COMMON.CANCEL' | translate }}</button>
+      <button type="button" class="btn" [class.btn-danger]="s.danger !== false" [class.btn-primary]="s.danger === false" (click)="confirm.answer(true)">
+        {{ (s.confirmKey ?? 'COMMON.DELETE') | translate }}
+      </button>
+    </ng-container>
+  </app-modal>
+}

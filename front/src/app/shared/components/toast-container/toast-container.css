@@ -1,0 +1,7 @@
+.toast-stack {
+  position: fixed;
+  top: 72px;
+  inset-inline-end: 1rem;
+  width: min(380px, calc(100vw - 2rem));
+  z-index: 2000;
+}

@@ -1,0 +1,36 @@
+<div class="card today-card">
+  <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div>
+      <div class="text-muted small">{{ 'ATTENDANCE.TODAY' | translate }}</div>
+      @if (today(); as t) {
+        <div class="fs-5 fw-bold">{{ t.date }}</div>
+        @if (!t.isWorkDay) {
+          <span class="badge text-bg-secondary">{{ 'ATTENDANCE.STATUS.Weekend' | translate }}</span>
+        } @else if (t.record; as r) {
+          <div class="d-flex flex-wrap gap-3 mt-1">
+            <span><i class="bi bi-box-arrow-in-right flip text-success"></i> {{ r.checkIn | date: 'HH:mm' }}</span>
+            <span><i class="bi bi-box-arrow-right flip text-danger"></i> {{ r.checkOut ? (r.checkOut | date: 'HH:mm') : '—' }}</span>
+            <span class="badge" [class.text-bg-success]="r.status === 'Present'" [class.text-bg-warning]="r.status === 'Late'">
+              {{ ('ATTENDANCE.STATUS.' + r.status) | translate }}
+            </span>
+          </div>
+        } @else {
+          <span class="text-muted">{{ 'ATTENDANCE.NOT_CHECKED_IN' | translate }}</span>
+        }
+      }
+    </div>
+
+    @if (today(); as t) {
+      @if (t.isWorkDay) {
+        <div class="d-flex gap-2">
+          <button class="btn btn-success" [disabled]="busy() || !!t.record" (click)="checkIn()">
+            <i class="bi bi-box-arrow-in-right flip"></i> {{ 'ATTENDANCE.CHECK_IN' | translate }}
+          </button>
+          <button class="btn btn-outline-danger" [disabled]="busy() || !t.record || !!t.record.checkOut" (click)="checkOut()">
+            <i class="bi bi-box-arrow-right flip"></i> {{ 'ATTENDANCE.CHECK_OUT' | translate }}
+          </button>
+        </div>
+      }
+    }
+  </div>
+</div>

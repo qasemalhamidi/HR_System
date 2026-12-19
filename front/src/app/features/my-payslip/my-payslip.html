@@ -1,0 +1,47 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3 no-print">
+  <h2 class="mb-0">{{ 'SIDEBAR.MY_PAYSLIP' | translate }}</h2>
+  @if (payslips().length) {
+    <div class="d-flex gap-2">
+      <select class="form-select" [ngModel]="selectedId()" (ngModelChange)="selectedId.set(+$event)">
+        @for (p of payslips(); track p.id) { <option [ngValue]="p.id">{{ 'MONTHS.' + p.month | translate }} {{ p.year }}</option> }
+      </select>
+      <button class="btn btn-outline-secondary" (click)="print()"><i class="bi bi-printer"></i></button>
+    </div>
+  }
+</div>
+
+@if (loading()) {
+  <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+} @else if (selected(); as p) {
+  <div class="card payslip">
+    <div class="card-body p-4">
+      <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+        <div>
+          <h4 class="mb-0">{{ 'APP.NAME' | translate }}</h4>
+          <div class="text-muted">{{ 'PAYROLL.PAYSLIP_FOR' | translate }} {{ 'MONTHS.' + p.month | translate }} {{ p.year }}</div>
+        </div>
+        @if (me(); as e) {
+          <div class="text-md-end">
+            <div class="fw-bold">{{ e | personName: lang() }}</div>
+            <div class="text-muted small">{{ e.empNumber }} · {{ e.jobTitle | lookupName: lang() }}</div>
+          </div>
+        }
+      </div>
+
+      <table class="table mb-0">
+        <tbody>
+          <tr><td>{{ 'PAYROLL.BASE' | translate }}</td><td class="text-end">{{ p.baseSalary | number: '1.2-2' }}</td></tr>
+          <tr><td>{{ 'PAYROLL.ALLOWANCES' | translate }}</td><td class="text-end text-success">+ {{ p.allowances | number: '1.2-2' }}</td></tr>
+          <tr><td>{{ 'PAYROLL.SOCIAL_SECURITY' | translate }}</td><td class="text-end text-danger">− {{ p.socialSecurity | number: '1.2-2' }}</td></tr>
+          <tr><td>{{ 'PAYROLL.LEAVE_DEDUCTION' | translate }}</td><td class="text-end text-danger">− {{ p.leaveDeduction | number: '1.2-2' }}</td></tr>
+          <tr><td>{{ 'PAYROLL.OTHER_DEDUCTIONS' | translate }}</td><td class="text-end text-danger">− {{ p.otherDeductions | number: '1.2-2' }}</td></tr>
+          <tr class="table-light fw-bold fs-5"><td>{{ 'PAYROLL.NET' | translate }}</td><td class="text-end">{{ p.netSalary | number: '1.2-2' }} {{ 'COMMON.CURRENCY' | translate }}</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+} @else {
+  <div class="card"><div class="card-body text-center text-muted py-5">
+    <i class="bi bi-receipt fs-1 d-block mb-2"></i>{{ 'PAYROLL.NO_PAYSLIPS' | translate }}
+  </div></div>
+}

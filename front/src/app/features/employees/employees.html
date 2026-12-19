@@ -1,0 +1,137 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <h2 class="mb-0">{{ 'SIDEBAR.EMPLOYEES' | translate }}</h2>
+  <button class="btn btn-primary" (click)="openCreate()"><i class="bi bi-plus-lg"></i> {{ 'EMPLOYEES.ADD' | translate }}</button>
+</div>
+
+<div class="row g-2 mb-3">
+  <div class="col-md-6">
+    <div class="input-group">
+      <span class="input-group-text"><i class="bi bi-search"></i></span>
+      <input type="search" class="form-control" [placeholder]="'EMPLOYEES.SEARCH' | translate" (input)="onSearch($any($event.target).value)" />
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <select class="form-select" (change)="onDeptFilter($any($event.target).value)">
+      <option value="">{{ 'EMPLOYEES.ALL_DEPARTMENTS' | translate }}</option>
+      @for (d of departments(); track d.id) { <option [value]="d.id">{{ d | lookupName: lang() }}</option> }
+    </select>
+  </div>
+  <div class="col-6 col-md-3">
+    <select class="form-select" (change)="onStatusFilter($any($event.target).value)">
+      <option value="">{{ 'EMPLOYEES.ALL_STATUSES' | translate }}</option>
+      <option value="Active">{{ 'COMMON.ACTIVE' | translate }}</option>
+      <option value="Inactive">{{ 'COMMON.INACTIVE' | translate }}</option>
+    </select>
+  </div>
+</div>
+
+<app-data-table
+  [columns]="columns()"
+  [data]="employees()"
+  [loading]="loading()"
+  [total]="total()"
+  [page]="page()"
+  [pageSize]="pageSize"
+  [actionsTemplate]="actionsTplRef()"
+  (pageChange)="onPageChange($event)" />
+
+<ng-template #nameTpl let-row>{{ row | personName: lang() }}
+  @if (row.role === 'HR') { <span class="badge text-bg-info ms-1">HR</span> }
+</ng-template>
+
+<ng-template #deptTpl let-row>
+  {{ row.department | lookupName: lang() }}
+  <div class="small text-muted">{{ row.jobTitle | lookupName: lang() }}</div>
+</ng-template>
+
+<ng-template #statusTpl let-row>
+  <span class="badge" [class.text-bg-success]="row.status === 'Active'" [class.text-bg-secondary]="row.status !== 'Active'">
+    {{ (row.status === 'Active' ? 'COMMON.ACTIVE' : 'COMMON.INACTIVE') | translate }}
+  </span>
+</ng-template>
+
+<ng-template #actionsTpl let-row>
+  <button class="btn btn-sm btn-outline-primary me-1" (click)="openEdit(row)" [title]="'COMMON.EDIT' | translate"><i class="bi bi-pencil"></i></button>
+  <button class="btn btn-sm btn-outline-danger" (click)="remove(row)" [disabled]="row.id === myEmployeeId()" [title]="'COMMON.DELETE' | translate"><i class="bi bi-trash"></i></button>
+</ng-template>
+
+@if (editing(); as target) {
+  <app-modal [titleKey]="isNew() ? 'EMPLOYEES.ADD' : 'EMPLOYEES.EDIT'" size="lg" (closed)="closeForm()">
+    <form [formGroup]="form" (ngSubmit)="save()" id="employeeForm" novalidate>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.F_NAME_AR' | translate }}</label>
+          <input class="form-control" formControlName="fNameAr" [class.is-invalid]="invalid('fNameAr')" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.L_NAME_AR' | translate }}</label>
+          <input class="form-control" formControlName="lNameAr" [class.is-invalid]="invalid('lNameAr')" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.F_NAME_EN' | translate }}</label>
+          <input class="form-control" dir="ltr" formControlName="fNameEn" [class.is-invalid]="invalid('fNameEn')" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.L_NAME_EN' | translate }}</label>
+          <input class="form-control" dir="ltr" formControlName="lNameEn" [class.is-invalid]="invalid('lNameEn')" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.EMAIL' | translate }}</label>
+          <input type="email" class="form-control" dir="ltr" formControlName="email" [class.is-invalid]="invalid('email')" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.PHONE' | translate }}</label>
+          <input class="form-control" dir="ltr" formControlName="phone" [class.is-invalid]="invalid('phone')" />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.DEPARTMENT' | translate }}</label>
+          <select class="form-select" formControlName="deptId" [class.is-invalid]="invalid('deptId')">
+            <option [ngValue]="0" disabled>{{ 'FORM.CHOOSE' | translate }}</option>
+            @for (d of departments(); track d.id) { <option [ngValue]="d.id">{{ d | lookupName: lang() }}</option> }
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.JOB_TITLE' | translate }}</label>
+          <select class="form-select" formControlName="jobTitleId" [class.is-invalid]="invalid('jobTitleId')">
+            <option [ngValue]="0" disabled>{{ 'FORM.CHOOSE' | translate }}</option>
+            @for (j of jobTitles(); track j.id) { <option [ngValue]="j.id">{{ j | lookupName: lang() }}</option> }
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">{{ 'EMPLOYEES.HIRE_DATE' | translate }}</label>
+          <input type="date" class="form-control" formControlName="hireDate" [class.is-invalid]="invalid('hireDate')" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">{{ 'EMPLOYEES.SALARY' | translate }} ({{ 'COMMON.CURRENCY' | translate }})</label>
+          <input type="number" min="0" step="0.01" class="form-control" formControlName="salary" [class.is-invalid]="invalid('salary')" />
+        </div>
+        <div class="col-md-4">
+          <label class="form-label">{{ 'EMPLOYEES.STATUS' | translate }}</label>
+          <select class="form-select" formControlName="status">
+            <option value="Active">{{ 'COMMON.ACTIVE' | translate }}</option>
+            <option value="Inactive">{{ 'COMMON.INACTIVE' | translate }}</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ 'EMPLOYEES.ROLE' | translate }}</label>
+          <select class="form-select" formControlName="role">
+            <option value="Employee">{{ 'ROLE.Employee' | translate }}</option>
+            <option value="HR">{{ 'ROLE.HR' | translate }}</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">{{ (isNew() ? 'EMPLOYEES.PASSWORD' : 'EMPLOYEES.NEW_PASSWORD') | translate }}</label>
+          <input type="password" class="form-control" dir="ltr" formControlName="password" autocomplete="new-password" [class.is-invalid]="invalid('password')" />
+          <div class="form-text">{{ (isNew() ? 'EMPLOYEES.PASSWORD_HINT' : 'EMPLOYEES.PASSWORD_KEEP') | translate }}</div>
+        </div>
+      </div>
+    </form>
+    <ng-container footer>
+      <button type="button" class="btn btn-light" (click)="closeForm()">{{ 'COMMON.CANCEL' | translate }}</button>
+      <button type="submit" form="employeeForm" class="btn btn-primary" [disabled]="saving()">
+        @if (saving()) { <span class="spinner-border spinner-border-sm"></span> }
+        {{ 'COMMON.SAVE' | translate }}
+      </button>
+    </ng-container>
+  </app-modal>
+}

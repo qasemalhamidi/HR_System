@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.app-navbar {
+  height: var(--navbar-height);
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--primary-dark);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@media (max-width: 575.98px) {
+  .brand {
+    display: none;
+  }
+}
+.user-chip {
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--text-color);
+  margin-inline-end: 0.5rem;
+}

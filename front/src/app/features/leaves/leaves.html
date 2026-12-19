@@ -1,0 +1,59 @@
+<h2 class="mb-3">{{ 'SIDEBAR.LEAVES' | translate }}</h2>
+
+@if (isHr()) {
+  <ul class="nav nav-tabs mb-3">
+    <li class="nav-item"><button class="nav-link" [class.active]="tab() === 'requests'" (click)="tab.set('requests')">{{ 'LEAVES.ALL_REQUESTS' | translate }}</button></li>
+    <li class="nav-item"><button class="nav-link" [class.active]="tab() === 'mine'" (click)="tab.set('mine')">{{ 'LEAVES.MINE' | translate }}</button></li>
+  </ul>
+
+  @if (tab() === 'requests') {
+    <div class="mb-3" style="max-width: 260px">
+      <select class="form-select" [ngModel]="statusFilter()" (ngModelChange)="onStatus($event)">
+        <option value="">{{ 'LEAVES.ALL' | translate }}</option>
+        <option value="Pending">{{ 'LEAVES.STATUS.Pending' | translate }}</option>
+        <option value="Approved">{{ 'LEAVES.STATUS.Approved' | translate }}</option>
+        <option value="Rejected">{{ 'LEAVES.STATUS.Rejected' | translate }}</option>
+      </select>
+    </div>
+
+    <app-data-table [columns]="columns()" [data]="rows()" [loading]="loading()" [total]="total()" [page]="page()" [pageSize]="pageSize"
+                    [actionsTemplate]="actionsTplRef()" (pageChange)="onPage($event)" />
+
+  } @else {
+    <app-my-leaves />
+  }
+} @else {
+  <app-my-leaves />
+}
+
+@if (reviewing(); as r) {
+  <app-modal [titleKey]="r.status === 'Approved' ? 'LEAVES.APPROVE' : 'LEAVES.REJECT'" (closed)="reviewing.set(null)">
+    <p class="mb-2">{{ r.leave.employee | personName: lang() }} — {{ ('LEAVES.TYPE.' + r.leave.type) | translate }}, {{ r.leave.days }} {{ 'LEAVES.DAYS' | translate }}</p>
+    <label class="form-label">{{ 'LEAVES.NOTE' | translate }}</label>
+    <textarea class="form-control" rows="2" maxlength="500" [ngModel]="note()" (ngModelChange)="note.set($event)"></textarea>
+    <ng-container footer>
+      <button type="button" class="btn btn-light" (click)="reviewing.set(null)">{{ 'COMMON.CANCEL' | translate }}</button>
+      <button type="button" class="btn" [class.btn-success]="r.status === 'Approved'" [class.btn-danger]="r.status === 'Rejected'" [disabled]="saving()" (click)="confirmReview()">
+        {{ (r.status === 'Approved' ? 'LEAVES.APPROVE' : 'LEAVES.REJECT') | translate }}
+      </button>
+    </ng-container>
+  </app-modal>
+}
+
+<!-- Cell templates live at the top level so viewChild() always resolves them -->
+<ng-template #nameTpl let-row>{{ row.employee | personName: lang() }}<div class="small text-muted">{{ row.employee?.empNumber }}</div></ng-template>
+<ng-template #periodTpl let-row>
+  {{ ('LEAVES.TYPE.' + row.type) | translate }} · {{ row.days }} {{ 'LEAVES.DAYS' | translate }}
+  <div class="small text-muted"><span class="ltr">{{ row.startDate }} → {{ row.endDate }}</span></div>
+  @if (row.reason) { <div class="small text-muted">{{ row.reason }}</div> }
+</ng-template>
+<ng-template #statusTpl let-row>
+  <span class="badge" [class]="badge(row.status)">{{ ('LEAVES.STATUS.' + row.status) | translate }}</span>
+  @if (row.reviewNote) { <div class="small text-muted">{{ row.reviewNote }}</div> }
+</ng-template>
+<ng-template #actionsTpl let-row>
+  @if (row.status === 'Pending') {
+    <button class="btn btn-sm btn-success me-1" (click)="startReview(row, 'Approved')" [title]="'LEAVES.APPROVE' | translate"><i class="bi bi-check-lg"></i></button>
+    <button class="btn btn-sm btn-danger" (click)="startReview(row, 'Rejected')" [title]="'LEAVES.REJECT' | translate"><i class="bi bi-x-lg"></i></button>
+  }
+</ng-template>

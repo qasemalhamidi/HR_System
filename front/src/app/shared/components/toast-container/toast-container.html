@@ -1,0 +1,15 @@
+<div class="toast-stack" aria-live="polite">
+  @for (t of toasts(); track t.id) {
+    <div class="alert shadow-sm d-flex align-items-start gap-2 mb-2"
+         [class.alert-success]="t.type === 'success'"
+         [class.alert-danger]="t.type === 'danger'"
+         [class.alert-info]="t.type === 'info'" role="alert">
+      <i class="bi"
+         [class.bi-check-circle-fill]="t.type === 'success'"
+         [class.bi-exclamation-triangle-fill]="t.type === 'danger'"
+         [class.bi-info-circle-fill]="t.type === 'info'"></i>
+      <span class="flex-grow-1">{{ t.text }}</span>
+      <button type="button" class="btn-close btn-sm" (click)="toast.dismiss(t.id)" aria-label="Close"></button>
+    </div>
+  }
+</div>

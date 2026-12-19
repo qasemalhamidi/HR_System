@@ -1,0 +1,23 @@
+<aside class="sidebar" [class.open]="sidebarOpen()">
+
+  <h5 class="sidebar-title">
+    {{ 'SIDEBAR.TITLE' | translate }}
+  </h5>
+
+  <ul class="nav flex-column gap-1">
+
+    @for (item of visibleItems(); track item.route) {
+      <li class="nav-item">
+        <a class="nav-link" [routerLink]="item.route" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+          (click)="closeSidebar()">
+
+          <i class="bi" [class]="item.icon"></i>
+          <span>{{ item.labelKey | translate }}</span>
+
+        </a>
+      </li>
+    }
+
+  </ul>
+
+</aside>

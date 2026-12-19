@@ -1,0 +1,35 @@
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+  <h2 class="mb-0">{{ 'SIDEBAR.DEPARTMENTS' | translate }}</h2>
+  <button class="btn btn-primary" (click)="openCreate()"><i class="bi bi-plus-lg"></i> {{ 'DEPARTMENTS.ADD' | translate }}</button>
+</div>
+
+<app-data-table [columns]="columns()" [data]="departments()" [loading]="loading()" [actionsTemplate]="actionsTplRef()" />
+
+<ng-template #countTpl let-row><span class="badge text-bg-light border">{{ row.employeesCount }}</span></ng-template>
+
+<ng-template #actionsTpl let-row>
+  <button class="btn btn-sm btn-outline-primary me-1" (click)="openEdit(row)" [title]="'COMMON.EDIT' | translate"><i class="bi bi-pencil"></i></button>
+  <button class="btn btn-sm btn-outline-danger" (click)="remove(row)" [title]="'COMMON.DELETE' | translate"><i class="bi bi-trash"></i></button>
+</ng-template>
+
+@if (editing()) {
+  <app-modal [titleKey]="isNew() ? 'DEPARTMENTS.ADD' : 'DEPARTMENTS.EDIT'" (closed)="closeForm()">
+    <form [formGroup]="form" (ngSubmit)="save()" id="deptForm" novalidate>
+      <div class="mb-3">
+        <label class="form-label">{{ 'DEPARTMENTS.NAME_AR' | translate }}</label>
+        <input class="form-control" formControlName="nameAr" [class.is-invalid]="form.controls.nameAr.touched && form.controls.nameAr.invalid" />
+      </div>
+      <div class="mb-0">
+        <label class="form-label">{{ 'DEPARTMENTS.NAME_EN' | translate }}</label>
+        <input class="form-control" dir="ltr" formControlName="nameEn" [class.is-invalid]="form.controls.nameEn.touched && form.controls.nameEn.invalid" />
+      </div>
+    </form>
+    <ng-container footer>
+      <button type="button" class="btn btn-light" (click)="closeForm()">{{ 'COMMON.CANCEL' | translate }}</button>
+      <button type="submit" form="deptForm" class="btn btn-primary" [disabled]="saving()">
+        @if (saving()) { <span class="spinner-border spinner-border-sm"></span> }
+        {{ 'COMMON.SAVE' | translate }}
+      </button>
+    </ng-container>
+  </app-modal>
+}

@@ -1,0 +1,5 @@
+.stat .card-body { position: relative; }
+.stat-icon { position: absolute; top: .75rem; inset-inline-end: 1rem; font-size: 1.6rem; opacity: .85; }
+.stat-value { font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+.stat-label { color: var(--muted-color); font-weight: 600; }
+.mini { font-size: 1.6rem; font-weight: 700; }
